@@ -2,9 +2,17 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateRecadoDto } from './dto/create-recado.dto.js';
 import { UpdateRecadoDto } from './dto/update-recado.dto.js';
 import { RecadoEntity } from './entities/recado.entity.js';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class RecadosService {
+  constructor(
+    @InjectRepository(RecadoEntity)
+    private readonly recadoRepository: Repository<RecadoEntity>,
+  ) { }
+
+
   private lastId = 1;
   private recados: RecadoEntity[] = [
     {
@@ -17,12 +25,16 @@ export class RecadosService {
     },
   ];
 
-  findAll() {
-    return this.recados;
+  async findAll() {
+    const recados = await this.recadoRepository.find();
+
+    return recados;
   }
 
-  findOne(id: string) {
-    const recado = this.recados.find(item => item.id === Number(id));
+  async findOne(id: number) {
+    const recado = await this.recadoRepository.findOne({
+      where: { id, }
+    })
 
     if (!recado)
       // throw new HttpException('Recado não encontrado.', HttpStatus.NOT_FOUND);
