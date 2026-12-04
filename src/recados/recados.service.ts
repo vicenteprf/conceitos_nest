@@ -13,18 +13,6 @@ export class RecadosService {
   ) { }
 
 
-  private lastId = 1;
-  private recados: RecadoEntity[] = [
-    {
-      id: 1,
-      texto: 'Este é um recado de teste',
-      de: 'Vicente',
-      para: 'Maria',
-      lido: false,
-      data: new Date(),
-    },
-  ];
-
   async findAll() {
     const recados = await this.recadoRepository.find();
 
@@ -55,23 +43,17 @@ export class RecadosService {
     return this.recadoRepository.save(recado);
   }
 
-  update(id: string, updateRecadosDto: UpdateRecadoDto) {
-    const recadoExistenteIndex = this.recados.findIndex(
-      item => item.id === +id,
-    );
-
-    if (recadoExistenteIndex < 0) {
-      throw new NotFoundException('Recado não encontrado.');
+  async update(id: number, updateRecadosDto: UpdateRecadoDto) {
+    const partialUpdateRecadoDto = {
+      lido: updateRecadosDto?.lido,
+      texto: updateRecadosDto?.texto,
     }
+    const recado = await this.recadoRepository.preload({ id, ...partialUpdateRecadoDto })
 
-    const recadoExistente = this.recados[recadoExistenteIndex];
+    if (!recado)
+      throw new NotFoundException('Recado não encontrado.');
 
-    this.recados[recadoExistenteIndex] = {
-      ...recadoExistente,
-      ...updateRecadosDto,
-    };
-
-    return this.recados[recadoExistenteIndex];
+    return this.recadoRepository.save(recado)
   }
 
   async remove(id: number) {
