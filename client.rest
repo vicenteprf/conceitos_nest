@@ -14,8 +14,8 @@ POST {{baseUrl}}/recados/
 Content-Type: application/json
 
 {
-  "texto": "Novo recado",
-  "de": "Vicente",
+  "texto": "recado",
+  "de": "Majorie",
   "para": "Maria"
 }
 

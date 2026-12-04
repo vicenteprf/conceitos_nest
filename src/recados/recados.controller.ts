@@ -16,7 +16,7 @@ import { RecadosService } from './recados.service.js';
 
 @Controller('recados')
 export class RecadosController {
-  constructor(private readonly recadosService: RecadosService) {}
+  constructor(private readonly recadosService: RecadosService) { }
   // Encontrar todos os recados
   @HttpCode(HttpStatus.OK)
   @Get()
@@ -26,7 +26,7 @@ export class RecadosController {
 
   //Encontra um recado
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id') id: number) {
     return this.recadosService.findOne(id);
   }
 
