@@ -31,6 +31,28 @@ Content-Type: application/json
 ### Apaga um recado
 DELETE {{baseUrl}}/recados/2/
 
+
+#
+
+# PESSOAS
+### Lista todos as pessoas
+GET {{baseUrl}}/pessoas/
+?limit=100
+&offset=50
+
+### Lista apenas uma pessoa pelo id
+GET {{baseUrl}}/pessoas/2/
+
+### Cria uma pessoa
+POST {{baseUrl}}/pessoas/
+Content-Type: application/json
+
+{
+  "email": "email1@email.com",
+  "password": "123456",
+  "nome": "Maria"
+}
+
 ### AppControllerGetHello
 
 # @name AppControllerGetHello
