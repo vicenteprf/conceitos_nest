@@ -4,13 +4,15 @@ import { UpdateRecadoDto } from './dto/update-recado.dto.js';
 import { RecadoEntity } from './entities/recado.entity.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { PessoasService } from '../pessoas/pessoas.service.js';
 
 @Injectable()
 export class RecadosService {
   constructor(
     @InjectRepository(RecadoEntity)
     private readonly recadoRepository: Repository<RecadoEntity>,
-  ) {}
+    private readonly pessoaRepository: PessoasService,
+  ) { }
 
   async findAll() {
     const recados = await this.recadoRepository.find();
@@ -31,6 +33,9 @@ export class RecadosService {
   }
 
   async create(createRecadoDto: CreateRecadoDto) {
+    // Encontrar a pessoa que está criando o recado
+    // Encontrar a pessoa para quem o recado está sendo enviado
+
     const novoRecado = {
       ...createRecadoDto,
       lido: false,
@@ -47,6 +52,7 @@ export class RecadosService {
       lido: updateRecadosDto?.lido,
       texto: updateRecadosDto?.texto,
     };
+
     const recado = await this.recadoRepository.preload({
       id,
       ...partialUpdateRecadoDto,
