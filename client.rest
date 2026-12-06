@@ -34,6 +34,7 @@ DELETE {{baseUrl}}/recados/2/
 
 #
 
+
 # PESSOAS
 ### Lista todos as pessoas
 GET {{baseUrl}}/pessoas/
@@ -52,6 +53,21 @@ Content-Type: application/json
   "password": "123456",
   "nome": "Maria"
 }
+
+### Atualiza um recado
+PATCH  {{baseUrl}}/recados/3
+Content-Type: application/json
+
+{
+  "texto": "Recado 1",
+  "lido": true  
+}
+
+### Apaga um recado
+DELETE {{baseUrl}}/pessoas/5/
+
+
+
 
 ### AppControllerGetHello
 

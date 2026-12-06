@@ -1,10 +1,11 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreatePessoaDto } from './dto/create-pessoa.dto.js';
 import { UpdatePessoaDto } from './dto/update-pessoa.dto.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Pessoa } from './entities/pessoa.entity.js';
 import { Repository } from 'typeorm'
 import { QueryFailedError } from 'typeorm';
+import { NotFoundError } from 'rxjs';
 
 @Injectable()
 export class PessoasService {
@@ -36,8 +37,14 @@ export class PessoasService {
 
   }
 
-  findAll() {
-    return `This action returns all pessoas`;
+  async findAll() {
+    const pessoas = this.pessoaRepository.find({
+      order: {
+        id: 'desc',
+      }
+    })
+
+    return pessoas;
   }
 
   findOne(id: number) {
@@ -48,7 +55,13 @@ export class PessoasService {
     return `This action updates a #${id} pessoa`;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} pessoa`;
+  async remove(id: number) {
+    const pessoa = await this.pessoaRepository.findOneBy({
+      id
+    });
+
+    if (!pessoa) throw new NotFoundException('Pessoa não encontrada.')
+
+    return this.pessoaRepository.remove(pessoa);
   }
 }
