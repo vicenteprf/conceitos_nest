@@ -4,11 +4,13 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { RecadosModule } from '../recados/recados.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { PessoasModule } from '../pessoas/pessoas.module.js';
 
 @Module({
   imports: [
     ConfigModule.forRoot(),
     RecadosModule,
+    PessoasModule,
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],

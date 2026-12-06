@@ -10,8 +10,7 @@ export class RecadosService {
   constructor(
     @InjectRepository(RecadoEntity)
     private readonly recadoRepository: Repository<RecadoEntity>,
-  ) { }
-
+  ) {}
 
   async findAll() {
     const recados = await this.recadoRepository.find();
@@ -21,8 +20,8 @@ export class RecadosService {
 
   async findOne(id: number) {
     const recado = await this.recadoRepository.findOne({
-      where: { id }
-    })
+      where: { id },
+    });
 
     if (!recado)
       // throw new HttpException('Recado não encontrado.', HttpStatus.NOT_FOUND);
@@ -38,7 +37,7 @@ export class RecadosService {
       data: new Date(),
     };
 
-    const recado = await this.recadoRepository.create(novoRecado)
+    const recado = await this.recadoRepository.create(novoRecado);
 
     return this.recadoRepository.save(recado);
   }
@@ -47,21 +46,22 @@ export class RecadosService {
     const partialUpdateRecadoDto = {
       lido: updateRecadosDto?.lido,
       texto: updateRecadosDto?.texto,
-    }
-    const recado = await this.recadoRepository.preload({ id, ...partialUpdateRecadoDto })
+    };
+    const recado = await this.recadoRepository.preload({
+      id,
+      ...partialUpdateRecadoDto,
+    });
 
-    if (!recado)
-      throw new NotFoundException('Recado não encontrado.');
+    if (!recado) throw new NotFoundException('Recado não encontrado.');
 
-    return this.recadoRepository.save(recado)
+    return this.recadoRepository.save(recado);
   }
 
   async remove(id: number) {
-    const recado = await this.recadoRepository.findOneBy({ id })
+    const recado = await this.recadoRepository.findOneBy({ id });
 
-    if (!recado)
-      throw new NotFoundException('Recado não encontrado.');
+    if (!recado) throw new NotFoundException('Recado não encontrado.');
 
-    return this.recadoRepository.remove(recado)
+    return this.recadoRepository.remove(recado);
   }
 }

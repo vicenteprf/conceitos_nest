@@ -7,6 +7,6 @@ import { RecadoEntity } from './entities/recado.entity.js';
 @Module({
   imports: [TypeOrmModule.forFeature([RecadoEntity])],
   controllers: [RecadosController],
-  providers: [RecadosService]
+  providers: [RecadosService],
 })
-export class RecadosModule { }
+export class RecadosModule {}
