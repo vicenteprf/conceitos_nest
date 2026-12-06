@@ -2,9 +2,12 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  JoinColumn,
+  ManyToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { Pessoa } from '../../pessoas/entities/pessoa.entity.js';
 
 @Entity()
 export class RecadoEntity {
@@ -14,11 +17,17 @@ export class RecadoEntity {
   @Column({ type: 'varchar', length: 255 })
   texto: string;
 
-  @Column({ type: 'varchar', length: 50 })
-  de: string;
+  //Muitos recados podem ser enviados por uma única pessoa (emissor)
+  @ManyToOne(() => Pessoa)
+  // Especificando a coluna "de" que armazena o ID da pessoa que enviou o recado
+  @JoinColumn({ name: 'de' })
+  de: Pessoa;
 
-  @Column({ type: 'varchar', length: 50 })
-  para: string;
+  // sMuitos recados podem ser enviados para uma única pessoa (destinatário)
+  @ManyToOne(() => Pessoa)
+  // Especificando a coluna "para" que armazena o ID da pessoa que recebe o recado
+  @JoinColumn({ name: 'para' })
+  para: Pessoa;
 
   @Column({ default: false })
   lido: boolean;
