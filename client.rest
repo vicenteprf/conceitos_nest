@@ -7,7 +7,7 @@ GET {{baseUrl}}/recados/
 &offset=50
 
 ### Lista apenas o recado pelo id
-GET {{baseUrl}}/recados/10/
+GET {{baseUrl}}/recados/9/
 
 ### Cria um recado
 POST {{baseUrl}}/recados/
@@ -63,7 +63,7 @@ Content-Type: application/json
 }
 
 ### Apaga um recado
-DELETE {{baseUrl}}/pessoas/5/
+DELETE {{baseUrl}}/pessoas/10/
 
 
 
