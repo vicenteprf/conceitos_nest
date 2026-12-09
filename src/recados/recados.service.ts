@@ -5,6 +5,7 @@ import { RecadoEntity } from './entities/recado.entity.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { PessoasService } from '../pessoas/pessoas.service.js';
+import { PaginationDto } from '../common/dto/pagination.dto.js';
 
 @Injectable()
 export class RecadosService {
@@ -14,8 +15,12 @@ export class RecadosService {
     private readonly pessoaRepository: PessoasService,
   ) { }
 
-  async findAll() {
+  async findAll(paginationDto: PaginationDto) {
+    const { limit = 10, offset = 0 } = paginationDto;
+
     const recados = await this.recadoRepository.find({
+      take: limit,
+      skip: offset,
       relations: { de: true, para: true },
       order: {
         id: 'desc',

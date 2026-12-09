@@ -9,19 +9,23 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { CreateRecadoDto } from './dto/create-recado.dto.js';
 import { UpdateRecadoDto } from './dto/update-recado.dto.js';
 import { RecadosService } from './recados.service.js';
+import { PaginationDto } from '../common/dto/pagination.dto.js';
 
 @Controller('recados')
 export class RecadosController {
-  constructor(private readonly recadosService: RecadosService) {}
+  constructor(private readonly recadosService: RecadosService) { }
   // Encontrar todos os recados
   @HttpCode(HttpStatus.OK)
   @Get()
-  findAll() {
-    return this.recadosService.findAll();
+  async findAll(@Query() paginationDto: PaginationDto) {
+    const recado = await this.recadosService.findAll(paginationDto);
+
+    return recado
   }
 
   //Encontra um recado
