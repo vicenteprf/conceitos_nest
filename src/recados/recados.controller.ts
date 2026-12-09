@@ -6,7 +6,6 @@ import {
   HttpCode,
   HttpStatus,
   Param,
-  ParseIntPipe,
   Patch,
   Post,
   Query,
@@ -15,6 +14,7 @@ import { CreateRecadoDto } from './dto/create-recado.dto.js';
 import { UpdateRecadoDto } from './dto/update-recado.dto.js';
 import { RecadosService } from './recados.service.js';
 import { PaginationDto } from '../common/dto/pagination.dto.js';
+
 
 @Controller('recados')
 export class RecadosController {
@@ -43,7 +43,7 @@ export class RecadosController {
   //Atualizar um recado
   @Patch(':id')
   update(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('id') id: number,
     @Body() updateRecadoDto: UpdateRecadoDto,
   ) {
     return this.recadosService.update(id, updateRecadoDto);
@@ -51,7 +51,7 @@ export class RecadosController {
 
   //Deletar um recado
   @Delete(':id')
-  remove(@Param('id', ParseIntPipe) id: number) {
+  remove(@Param('id') id: number) {
     return this.recadosService.remove(id);
   }
 }

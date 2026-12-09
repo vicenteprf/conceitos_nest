@@ -3,11 +3,11 @@
 # RECADOS
 ### Lista todos os recados
 GET {{baseUrl}}/recados/
-?limit=100
-&offset=50
+?limit=10
+&offset=0
 
 ### Lista apenas o recado pelo id
-GET {{baseUrl}}/recados/7/
+GET {{baseUrl}}/recados/17/
 
 ### Cria um recado
 POST {{baseUrl}}/recados/
@@ -20,7 +20,7 @@ Content-Type: application/json
 }
 
 ### Atualiza um recado
-PATCH  {{baseUrl}}/recados/12
+PATCH  {{baseUrl}}/recados/17
 Content-Type: application/json
 
 {
@@ -29,7 +29,7 @@ Content-Type: application/json
 }
 
 ### Apaga um recado
-DELETE {{baseUrl}}/recados/2/
+DELETE {{baseUrl}}/recados/14
 
 
 #

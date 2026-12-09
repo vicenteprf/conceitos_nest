@@ -1,6 +1,7 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app/app.module.js';
+import { ParseIntIdPipe } from './common/pipes/parse-int-id.js'
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -10,7 +11,9 @@ async function bootstrap() {
       forbidNonWhitelisted: true, // levantar erro quando a chave não existir
       transform: false, //tenta transformar os tipos de dados de param e dtos
     }),
+    new ParseIntIdPipe(),
   );
+
   await app.listen(process.env.PORT ?? 3000);
 }
 await bootstrap();
