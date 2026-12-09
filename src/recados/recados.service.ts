@@ -96,17 +96,10 @@ export class RecadosService {
   }
 
   async update(id: number, updateRecadosDto: UpdateRecadoDto) {
-    const partialUpdateRecadoDto = {
-      lido: updateRecadosDto?.lido,
-      texto: updateRecadosDto?.texto,
-    };
+    const recado = await this.findOne(id);
 
-    const recado = await this.recadoRepository.preload({
-      id,
-      ...partialUpdateRecadoDto,
-    });
-
-    if (!recado) throw new NotFoundException('Recado não encontrado.');
+    recado.texto = updateRecadosDto?.texto ?? recado.texto;
+    recado.lido = updateRecadosDto?.lido ?? recado.lido;
 
     return this.recadoRepository.save(recado);
   }

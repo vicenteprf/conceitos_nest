@@ -7,25 +7,25 @@ GET {{baseUrl}}/recados/
 &offset=50
 
 ### Lista apenas o recado pelo id
-GET {{baseUrl}}/recados/9/
+GET {{baseUrl}}/recados/7/
 
 ### Cria um recado
 POST {{baseUrl}}/recados/
 Content-Type: application/json
 
 {
-  "texto": "De Vicente para Maria",
-  "deId": 10,
-  "paraId": 8
+  "texto": "De Maria para Vicente",
+  "deId": 8,
+  "paraId": 11
 }
 
 ### Atualiza um recado
-PATCH  {{baseUrl}}/recados/3
+PATCH  {{baseUrl}}/recados/12
 Content-Type: application/json
 
 {
-  "texto": "Recado 1",
-  "lido": true  
+
+  "lido": true 
 }
 
 ### Apaga um recado
