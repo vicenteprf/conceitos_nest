@@ -9,14 +9,17 @@ import {
   Patch,
   Post,
   Query,
+  UseInterceptors,
 } from '@nestjs/common';
 import { CreateRecadoDto } from './dto/create-recado.dto.js';
 import { UpdateRecadoDto } from './dto/update-recado.dto.js';
 import { RecadosService } from './recados.service.js';
 import { PaginationDto } from '../common/dto/pagination.dto.js';
+import { AddHeaderInterceptor } from '../common/interceptors/add-header.interceptor.js';
 
 
 @Controller('recados')
+@UseInterceptors(AddHeaderInterceptor)
 export class RecadosController {
   constructor(private readonly recadosService: RecadosService) { }
   // Encontrar todos os recados
