@@ -16,15 +16,17 @@ import { UpdateRecadoDto } from './dto/update-recado.dto.js';
 import { RecadosService } from './recados.service.js';
 import { PaginationDto } from '../common/dto/pagination.dto.js';
 import { AddHeaderInterceptor } from '../common/interceptors/add-header.interceptor.js';
+import { TimingConnectionInterceptor } from '../common/interceptors/timing-connection.interceptor.js';
 
 
 @Controller('recados')
-@UseInterceptors(AddHeaderInterceptor)
+
 export class RecadosController {
   constructor(private readonly recadosService: RecadosService) { }
   // Encontrar todos os recados
   @HttpCode(HttpStatus.OK)
   @Get()
+  @UseInterceptors(TimingConnectionInterceptor)
   async findAll(@Query() paginationDto: PaginationDto) {
     const recado = await this.recadosService.findAll(paginationDto);
 
@@ -33,6 +35,7 @@ export class RecadosController {
 
   //Encontra um recado
   @Get(':id')
+  @UseInterceptors(AddHeaderInterceptor)
   findOne(@Param('id') id: number) {
     return this.recadosService.findOne(id);
   }
