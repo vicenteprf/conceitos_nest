@@ -19,6 +19,7 @@ import { AddHeaderInterceptor } from '../common/interceptors/add-header.intercep
 import { ErrorHandlingInterceptor } from '../common/interceptors/error-handle.interceptor.js';
 
 
+@UseInterceptors(AddHeaderInterceptor)
 @Controller('recados')
 export class RecadosController {
   constructor(private readonly recadosService: RecadosService) { }

@@ -1,6 +1,7 @@
-import { BadRequestException, CallHandler, ExecutionContext, NestInterceptor } from "@nestjs/common";
-import { catchError, tap, throwError } from "rxjs";
+import { BadRequestException, CallHandler, ExecutionContext, Injectable, NestInterceptor } from "@nestjs/common";
+import { catchError, throwError } from "rxjs";
 
+@Injectable()
 export class ErrorHandlingInterceptor implements NestInterceptor {
   async intercept(
     context: ExecutionContext,
