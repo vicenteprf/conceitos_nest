@@ -17,9 +17,10 @@ import { RecadosService } from './recados.service.js';
 import { PaginationDto } from '../common/dto/pagination.dto.js';
 import { AddHeaderInterceptor } from '../common/interceptors/add-header.interceptor.js';
 import { ErrorHandlingInterceptor } from '../common/interceptors/error-handle.interceptor.js';
+import { AuthTokenInterceptor } from '../common/interceptors/Auth-token.interceptor.js';
 
 
-@UseInterceptors(AddHeaderInterceptor)
+@UseInterceptors(AuthTokenInterceptor)
 @Controller('recados')
 export class RecadosController {
   constructor(private readonly recadosService: RecadosService) { }
