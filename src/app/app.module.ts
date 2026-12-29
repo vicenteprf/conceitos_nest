@@ -1,10 +1,12 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { RecadosModule } from '../recados/recados.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PessoasModule } from '../pessoas/pessoas.module.js';
+import { SimpleMiddlewares } from '../middlewares/simple.middlewares.js';
+import { OutroMiddlewares } from '../middlewares/outro.middlewares.js';
 
 @Module({
   imports: [
@@ -30,4 +32,15 @@ import { PessoasModule } from '../pessoas/pessoas.module.js';
   providers: [AppService],
   exports: [],
 })
-export class AppModule { }
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(SimpleMiddlewares).forRoutes({
+      path: '*',
+      method: RequestMethod.ALL
+    });
+    consumer.apply(OutroMiddlewares).forRoutes({
+      path: '*',
+      method: RequestMethod.ALL
+    })
+  }
+}

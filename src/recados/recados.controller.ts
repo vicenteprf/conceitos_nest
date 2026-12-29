@@ -10,6 +10,7 @@ import {
   Post,
   Query,
   UseInterceptors,
+  Req
 } from '@nestjs/common';
 import { CreateRecadoDto } from './dto/create-recado.dto.js';
 import { UpdateRecadoDto } from './dto/update-recado.dto.js';
@@ -18,6 +19,7 @@ import { PaginationDto } from '../common/dto/pagination.dto.js';
 import { AddHeaderInterceptor } from '../common/interceptors/add-header.interceptor.js';
 import { ErrorHandlingInterceptor } from '../common/interceptors/error-handle.interceptor.js';
 import { AuthTokenInterceptor } from '../common/interceptors/Auth-token.interceptor.js';
+import type { Request } from 'express';
 
 
 @UseInterceptors(AuthTokenInterceptor)
@@ -27,10 +29,9 @@ export class RecadosController {
   // Encontrar todos os recados
   @HttpCode(HttpStatus.OK)
   @Get()
-  async findAll(@Query() paginationDto: PaginationDto) {
-    const recado = await this.recadosService.findAll(paginationDto);
-
-    return recado
+  async findAll(@Query() paginationDto: PaginationDto, @Req() req: Request) {
+    console.log('RecadosController', req.user)
+    return await this.recadosService.findAll(paginationDto);
   }
 
   //Encontra um recado
