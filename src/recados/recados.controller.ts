@@ -10,7 +10,8 @@ import {
   Post,
   Query,
   UseInterceptors,
-  Req
+  Req,
+  BadRequestException
 } from '@nestjs/common';
 import { CreateRecadoDto } from './dto/create-recado.dto.js';
 import { UpdateRecadoDto } from './dto/update-recado.dto.js';
@@ -31,7 +32,9 @@ export class RecadosController {
   @Get()
   async findAll(@Query() paginationDto: PaginationDto, @Req() req: Request) {
     console.log('RecadosController', req.user)
-    return await this.recadosService.findAll(paginationDto);
+    const recados = await this.recadosService.findAll(paginationDto);
+
+    throw new BadRequestException('Internal server error')
   }
 
   //Encontra um recado

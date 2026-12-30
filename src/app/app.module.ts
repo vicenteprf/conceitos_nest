@@ -7,6 +7,9 @@ import { AppService } from './app.service.js';
 import { PessoasModule } from '../pessoas/pessoas.module.js';
 import { SimpleMiddlewares } from '../middlewares/simple.middlewares.js';
 import { OutroMiddlewares } from '../middlewares/outro.middlewares.js';
+import { APP_FILTER } from '@nestjs/core';
+import { MyExceptionFilter } from '../common/filters/my-exception.filter.js';
+import { ErrorExceptionFilter } from '../common/filters/error-exception.filter.js';
 
 @Module({
   imports: [
@@ -29,7 +32,13 @@ import { OutroMiddlewares } from '../middlewares/outro.middlewares.js';
     }),
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_FILTER,
+      useClass: ErrorExceptionFilter
+    }
+  ],
   exports: [],
 })
 export class AppModule implements NestModule {

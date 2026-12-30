@@ -2,6 +2,7 @@ import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app/app.module.js';
 import { ParseIntIdPipe } from './common/pipes/parse-int-id.js'
+import { MyExceptionFilter } from './common/filters/my-exception.filter.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
